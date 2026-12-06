@@ -1,0 +1,305 @@
+@import "tailwindcss";
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/bricolage-grotesque";
+
+/* ---------- Tokens: matcha + shiba, pixel-sticker style ---------- */
+:root {
+  --matcha: #dff2e3;
+  --matcha-deep: #b9e2c2;
+  --paper: #ffffff;
+  --ink: #2b1f14;       /* the doge's outline */
+  --mute: #66594c;
+  --shiba: #f29a2e;     /* the doge's fur */
+  --shiba-dark: #c9741a;
+  --cream: #fff3dc;
+
+  --good: #1f7a36;
+  --good-bg: #e3f6e6;
+  --good-fill: #3fb15c;
+  --edge: #8a5a00;
+  --edge-bg: #fff4cf;
+  --edge-fill: #f5b800;
+  --bad: #b4232a;
+  --bad-bg: #ffe6e4;
+  --bad-fill: #e5484d;
+
+  --border: 2px solid var(--ink);
+  --pop: 4px 4px 0 var(--ink);
+  --pop-sm: 3px 3px 0 var(--ink);
+  --display: "Bricolage Grotesque Variable", "Bricolage Grotesque", "Figtree Variable", sans-serif;
+
+  color-scheme: light;
+  font-family: "Figtree Variable", Figtree, system-ui, sans-serif;
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--matcha);
+  /* faint pixel grid, like graph paper for pixel art */
+  background-image:
+    linear-gradient(rgba(43, 31, 20, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 31, 20, 0.045) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 28px; }
+
+/* ---------- Header ---------- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 2.125rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.logo img { border-radius: 12px; box-shadow: var(--pop-sm); outline: var(--border); }
+.head p { margin: 12px 0 0; font-size: 1.0625rem; font-weight: 600; color: var(--mute); }
+
+/* ---------- Panel ---------- */
+.panel {
+  margin-top: 22px;
+  padding: 22px;
+  display: grid;
+  gap: 22px;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: 18px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.field label,
+.required legend {
+  display: block;
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+.hint { font-weight: 500; color: var(--mute); }
+
+/* ---------- Steppers ---------- */
+.stepper {
+  display: grid;
+  grid-template-columns: 56px 1fr 56px;
+  gap: 8px;
+  height: 56px;
+}
+.stepper button,
+.chip,
+.btn {
+  border: var(--border);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--pop-sm);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 70ms, box-shadow 70ms;
+}
+.stepper button { font-size: 1.5rem; line-height: 1; background: var(--cream); }
+.stepper button:active:not(:disabled),
+.chip:active,
+.btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+.stepper button:disabled { opacity: 0.35; cursor: default; }
+
+.stepper input {
+  width: 100%;
+  min-width: 0;
+  border: var(--border);
+  border-radius: 12px;
+  background: var(--paper);
+  text-align: center;
+  font: inherit;
+  font-size: 1.75rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  -moz-appearance: textfield;
+}
+.stepper input::-webkit-outer-spin-button,
+.stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.stepper input::placeholder { color: #c8bfb3; }
+.stepper input:focus { outline: none; background: var(--cream); box-shadow: inset 0 0 0 2px var(--shiba); }
+
+/* ---------- Required % ---------- */
+.required { border: 0; margin: 0; padding: 0; }
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.chip { height: 46px; font-size: 1rem; }
+.chip[aria-pressed="true"] { background: var(--ink); color: #fff; } /* black, like the shades */
+
+/* ---------- Doge + speech bubble ---------- */
+.answer {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.buddy svg { display: block; width: 96px; height: auto; overflow: visible; }
+
+.bubble {
+  position: relative;
+  padding: 16px 18px;
+  border: var(--border);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: var(--pop);
+}
+.bubble::before { /* tail pointing at the doge */
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border-left: var(--border);
+  border-bottom: var(--border);
+  transform: translateY(-50%) rotate(45deg);
+}
+.answer.good .bubble { background: var(--good-bg); color: var(--good); }
+.answer.edge .bubble { background: var(--edge-bg); color: var(--edge); }
+.answer.bad .bubble { background: var(--bad-bg); color: var(--bad); }
+.answer.idle .bubble { background: var(--cream); color: var(--mute); }
+
+.badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 10px 5px;
+  border: var(--border);
+  border-radius: 999px;
+  font-family: var(--display);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--paper);
+}
+.answer.good .badge { background: var(--good-fill); color: #fff; }
+.answer.edge .badge { background: var(--edge-fill); }
+.answer.bad .badge { background: var(--bad-fill); color: #fff; }
+
+.lead { margin: 0; font-size: 1.0625rem; font-weight: 800; line-height: 1.25; }
+.number {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 6px 0 2px;
+  font-family: var(--display);
+  font-size: 3.75rem;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.number span { letter-spacing: 0; }
+.number span { font-family: "Figtree Variable", Figtree, sans-serif; font-size: 1.125rem; font-weight: 800; }
+.note { margin: 4px 0 0; font-size: 0.875rem; line-height: 1.45; color: var(--ink); opacity: 0.8; }
+
+/* ---------- Progress meter ---------- */
+.meter { margin-top: 12px; }
+.meter-track {
+  position: relative;
+  height: 14px;
+  border: var(--border);
+  border-radius: 999px;
+  background: var(--paper);
+  overflow: hidden;
+}
+.meter-fill { height: 100%; background: currentColor; }
+.answer.good .meter-fill { background: var(--good-fill); }
+.answer.edge .meter-fill { background: var(--edge-fill); }
+.answer.bad .meter-fill { background: var(--bad-fill); }
+.meter-line {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--ink);
+}
+.meter-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+.meter-labels b { font-weight: 800; }
+
+/* the doge's one big moment: shades drop in when you're eligible */
+.buddy { animation: hop 360ms ease-out; }
+.buddy.good .shades { animation: shades-drop 520ms cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@keyframes shades-drop {
+  0% { transform: translateY(-9px); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: translateY(0); }
+}
+@keyframes hop {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+/* ---------- Today buttons ---------- */
+.today { padding-top: 20px; border-top: 2px dashed rgba(43, 31, 20, 0.25); }
+.today-label { margin: 0 0 10px; font-size: 1rem; font-weight: 800; }
+.today-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.btn { height: 54px; font-size: 1.0625rem; }
+.btn.go { background: var(--shiba); }
+.btn.go:hover { background: #f5a948; }
+.btn:not(.go):hover, .chip:not([aria-pressed="true"]):hover, .stepper button:hover:not(:disabled) { background: var(--cream); }
+.marked { min-height: 1.5em; margin: 10px 0 0; font-size: 0.9375rem; color: var(--mute); }
+
+/* ---------- Footer ---------- */
+.foot {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 0.875rem;
+  color: var(--mute);
+}
+.link {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 800;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--shiba);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+:focus-visible { outline: 3px solid var(--shiba); outline-offset: 3px; }
+.stepper input:focus-visible { outline: none; }
+
+@media (max-width: 400px) {
+  .wrap { padding-top: 20px; }
+  .logo { font-size: 1.75rem; }
+  .logo img { width: 44px; height: 44px; }
+  .panel { padding: 16px; gap: 20px; }
+  .answer { grid-template-columns: 70px 1fr; gap: 8px; }
+  .buddy svg { width: 70px; }
+  .number { font-size: 3.125rem; }
+  .bubble { padding: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buddy, .buddy.good .shades { animation: none; }
+  .stepper button, .chip, .btn { transition: none; }
+}

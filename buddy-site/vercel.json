@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/bunk/(.*)", "destination": "/bunk/index.html" },
+    { "source": "/bell/(.*)", "destination": "/bell/index.html" },
+    { "source": "/letter/(.*)", "destination": "/letter/index.html" },
+    { "source": "/((?!api/|bunk/|bell/|letter/).*)", "destination": "/index.html" }
+  ]
+}
