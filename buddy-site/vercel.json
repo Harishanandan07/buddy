@@ -1,4 +1,9 @@
 {
+  "redirects": [
+    { "source": "/bunk", "destination": "/bunk/", "permanent": true },
+    { "source": "/bell", "destination": "/bell/", "permanent": true },
+    { "source": "/letter", "destination": "/letter/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/bunk/(.*)", "destination": "/bunk/index.html" },
     { "source": "/bell/(.*)", "destination": "/bell/index.html" },

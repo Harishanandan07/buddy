@@ -479,7 +479,10 @@ section[id] { scroll-margin-top: 64px; }
   .soon-grid { grid-template-columns: 1fr; }
   .tool-art { height: 180px; }
   .tool-art .mascot { width: 124px; }
-  .lineup-kid.later:nth-last-child(-n + 2) { display: none; }
+  /* four live Buddies fill a phone screen: drop the crates and size by width */
+  .lineup-kid.later { display: none; }
+  .lineup-bud { width: 28%; }
+  .lineup-kid { width: 14%; }
   .footer-in { grid-template-columns: 1fr; }
   .footer-links { justify-content: flex-start; }
 }

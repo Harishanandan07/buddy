@@ -11,7 +11,12 @@ import Professor from './pages/Professor'
 import Rapid from './pages/Rapid'
 import Settings from './pages/Settings'
 import Upload from './pages/Upload'
-import { Shell } from './ui'
+import { Shell, useVivaTitle } from './ui'
+
+function Missing() {
+  useVivaTitle('Page not found')
+  return <NotFound />
+}
 
 const PAGES = {
   '': Landing,
@@ -36,6 +41,6 @@ export default function VivaApp({ path }) {
   else if (PAGES[section] && !arg) {
     const Page = PAGES[section]
     page = <Page />
-  } else page = <NotFound />
+  } else page = <Missing />
   return <Shell>{page}</Shell>
 }

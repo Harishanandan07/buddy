@@ -39,7 +39,31 @@ function vivaApi() {
   }
 }
 
+// Bunk, Bell and Letter Buddy are prebuilt into public/<slug>/ (npm run apps).
+// Serve each one's index.html for its pages, like vercel.json does on the live
+// site; without this, /bunk/ falls through to the hub and shows "not found".
+const CHILD_APP = /^\/(bunk|bell|letter)(\/[^.]*)?$/
+function childApps() {
+  const route = (req, res, next) => {
+    const [path, query = ''] = req.url.split('?')
+    const m = path.match(CHILD_APP)
+    if (!m) return next()
+    if (!m[2]) {
+      // "/bunk" -> "/bunk/", so the app's relative files resolve
+      res.writeHead(301, { Location: `/${m[1]}/${query && `?${query}`}` })
+      return res.end()
+    }
+    req.url = `/${m[1]}/index.html${query && `?${query}`}`
+    next()
+  }
+  return {
+    name: 'child-apps',
+    configureServer: (server) => void server.middlewares.use(route),
+    configurePreviewServer: (server) => void server.middlewares.use(route),
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), vivaApi()],
+  plugins: [react(), vivaApi(), childApps()],
   test: { environment: 'node' },
 })
